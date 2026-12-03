@@ -3,145 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Facetwild Studios</title>
-<meta name="description" content="Facetwild Studios — an indie studio crafting bright, low poly worlds. Makers of Gilded Islands.">
+<title>Facetwild Studios — Low poly worlds, high heart</title>
+<meta name="description" content="Facetwild Studios is an indie studio crafting bright, handcrafted low poly games. Makers of Gilded Islands.">
+<meta name="theme-color" content="#120d2b">
+<meta property="og:title" content="Facetwild Studios">
+<meta property="og:description" content="Worlds built one facet at a time. Indie low poly games, made by hand.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20,2 38,14 31,37 9,37 2,14' fill='%23ffb347'/%3E%3Cpolygon points='20,2 38,14 20,20' fill='%23ff7a59'/%3E%3Cpolygon points='2,14 20,2 20,20' fill='%23ffd36e'/%3E%3Cpolygon points='9,37 20,20 31,37' fill='%23e85d75'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div id="loader" aria-hidden="true">
+  <svg viewBox="0 0 100 100" class="loader-gem">
+    <polygon class="f f1" points="50,8 92,36 50,50"/>
+    <polygon class="f f2" points="8,36 50,8 50,50"/>
+    <polygon class="f f3" points="8,36 50,50 26,90"/>
+    <polygon class="f f4" points="92,36 74,90 50,50"/>
+    <polygon class="f f5" points="26,90 50,50 74,90"/>
+  </svg>
+  <p>Building world<span>.</span><span>.</span><span>.</span></p>
+</div>
+
+<div class="progress" aria-hidden="true"></div>
+
 <header class="nav">
-  <a href="#" class="logo">
+  <a href="#top" class="logo" aria-label="Facetwild Studios home">
     <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 38,14 31,37 9,37 2,14" fill="#ffb347"/><polygon points="20,2 38,14 20,20" fill="#ff7a59"/><polygon points="2,14 20,2 20,20" fill="#ffd36e"/><polygon points="9,37 20,20 31,37" fill="#e85d75"/></svg>
-    Facetwild
+    <span>Facetwild</span>
   </a>
-  <nav>
+  <nav id="site-nav">
     <a href="#games">Games</a>
-    <a href="#about">Studio</a>
+    <a href="#studio">Studio</a>
+    <a href="#craft">Craft</a>
     <a href="#news">News</a>
-    <a href="#contact" class="btn small">Contact</a>
+    <a href="#contact" class="btn small">Join the crew</a>
   </nav>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
 </header>
 
+<main id="top">
+
 <section class="hero">
-  <svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1446"/><stop offset=".6" stop-color="#6a3d8f"/><stop offset="1" stop-color="#ff8a65"/></linearGradient>
-    </defs>
+  <canvas id="hero-canvas" aria-label="A low poly island at sunset with a sailboat circling it"></canvas>
+  <svg class="hero-fallback" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120d2b"/><stop offset=".6" stop-color="#5b3489"/><stop offset="1" stop-color="#ff8f6b"/></linearGradient></defs>
     <rect width="1200" height="600" fill="url(#sky)"/>
-    <polygon class="sun" points="600,250 660,280 680,340 640,390 560,390 520,340 540,280" fill="#ffd36e"/>
+    <polygon points="780,250 840,280 860,340 820,390 740,390 700,340 720,280" fill="#ffd36e"/>
     <polygon points="0,420 180,300 320,380 470,260 640,400 800,290 980,370 1200,280 1200,600 0,600" fill="#3b2a6b"/>
-    <polygon points="180,300 320,380 230,420" fill="#2e2157"/>
-    <polygon points="470,260 640,400 520,420" fill="#2e2157"/>
-    <polygon points="800,290 980,370 860,410" fill="#2e2157"/>
     <polygon points="0,480 220,410 420,470 600,420 820,480 1020,430 1200,470 1200,600 0,600" fill="#24194a"/>
-    <g class="island">
-      <polygon points="430,500 600,450 770,500 690,560 510,560" fill="#ffb347"/>
-      <polygon points="430,500 600,450 600,510" fill="#ffd36e"/>
-      <polygon points="510,560 600,510 690,560" fill="#e8913a"/>
-      <polygon points="570,455 585,380 600,455" fill="#5fbf7f"/>
-      <polygon points="585,380 640,400 600,420" fill="#7fe0a0"/>
-      <polygon points="585,380 535,405 575,415" fill="#4aa86a"/>
-    </g>
-    <rect y="540" width="1200" height="60" fill="#1a3a6b" opacity=".85"/>
+    <polygon points="630,500 800,450 970,500 890,560 710,560" fill="#ffb347"/>
+    <rect y="540" width="1200" height="60" fill="#2b6fb3"/>
   </svg>
+  <div class="hero-shade"></div>
+
   <div class="hero-text">
-    <p class="tag">Indie game studio</p>
-    <h1>Worlds built<br>one <span>facet</span> at a time.</h1>
-    <p class="lead">We make bright, handcrafted low poly games full of places worth exploring.</p>
+    <p class="tag"><span class="dot"></span> Indie game studio · Low poly specialists</p>
+    <h1 data-split>Worlds built one <em>facet</em> at a time.</h1>
+    <p class="lead">We craft bright, handmade low poly games full of places worth getting lost in.</p>
     <div class="cta">
-      <a href="#games" class="btn">See our games</a>
-      <a href="#about" class="btn ghost">Meet the studio</a>
+      <a href="#games" class="btn">Explore our games <span aria-hidden="true">→</span></a>
+      <a href="#studio" class="btn ghost">Meet the studio</a>
     </div>
   </div>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud-card">
+      <span class="hud-label">Now sailing</span>
+      <strong>Gilded Islands</strong>
+      <span class="hud-meta">▲ Live · Rendered in real time</span>
+    </div>
+  </div>
+  <a href="#games" class="scroll-hint" aria-label="Scroll to games"><span></span></a>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Low poly</span><i>▲</i><span>High heart</span><i>◆</i><span>Handcrafted worlds</span><i>●</i><span>Gilded Islands out now</span><i>▲</i>
+    <span>Low poly</span><i>▲</i><span>High heart</span><i>◆</i><span>Handcrafted worlds</span><i>●</i><span>Gilded Islands out now</span><i>▲</i>
+  </div>
+</div>
+
 <section id="games" class="section">
-  <h2>Our Games</h2>
-  <article class="featured">
-    <div class="art gilded">
-      <svg viewBox="0 0 400 240" aria-hidden="true">
-        <rect width="400" height="240" fill="#2a7fbf"/>
-        <polygon points="0,170 400,150 400,240 0,240" fill="#1f5f99"/>
-        <polygon points="90,170 200,90 310,170 250,200 150,200" fill="#f2c14e"/>
-        <polygon points="90,170 200,90 200,170" fill="#ffd97a"/>
-        <polygon points="150,200 200,170 250,200" fill="#d79a2b"/>
-        <polygon points="190,100 200,40 212,100" fill="#4aa86a"/>
-        <polygon points="200,40 240,58 210,70" fill="#7fe0a0"/>
-        <polygon points="200,40 165,60 195,68" fill="#5fbf7f"/>
-        <polygon points="300,120 340,100 370,125 340,140" fill="#e8b84a"/>
-        <polygon points="30,135 60,118 85,138 55,148" fill="#e8b84a"/>
+  <header class="section-head reveal">
+    <span class="kicker">01 — Games</span>
+    <h2>Worlds we've built<br>&amp; worlds we're building.</h2>
+  </header>
+
+  <article class="featured reveal" data-tilt="4">
+    <div class="art">
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a7a"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient></defs>
+        <rect width="400" height="260" fill="url(#gsky)"/>
+        <polygon points="270,60 300,72 308,100 290,120 252,120 236,100 244,72" fill="#ffd36e"/>
+        <polygon points="0,170 400,155 400,260 0,260" fill="#2b6fb3"/>
+        <polygon points="0,190 90,182 180,196 260,184 400,192 400,260 0,260" fill="#24599a"/>
+        <polygon points="90,172 200,92 310,172 250,202 150,202" fill="#f2c14e"/>
+        <polygon points="90,172 200,92 200,172" fill="#ffd97a"/>
+        <polygon points="150,202 200,172 250,202" fill="#d79a2b"/>
+        <polygon points="200,92 250,130 200,140" fill="#5fbf7f"/>
+        <polygon points="200,92 160,122 200,140" fill="#7fe0a0"/>
+        <polygon class="g-gem" points="200,30 214,52 200,74 186,52" fill="#ffcf4a"/>
+        <polygon class="g-gem" points="200,30 214,52 200,52" fill="#fff0b0"/>
+        <polygon points="300,122 340,102 370,127 340,142" fill="#e8b84a"/>
+        <polygon points="30,137 60,120 85,140 55,150" fill="#e8b84a"/>
+        <g class="g-boat"><polygon points="60,182 100,182 94,192 66,192" fill="#e85d75"/><polygon points="78,182 78,150 96,180" fill="#fff4e0"/></g>
       </svg>
+      <div class="glare"></div>
     </div>
     <div class="info">
-      <span class="badge">Featured</span>
+      <span class="badge">Out now</span>
       <h3>Gilded Islands</h3>
-      <p>Set sail across a sun-drenched archipelago of golden isles. Explore hidden coves, gather treasure and uncover the secrets of the gilded sea in our debut low poly adventure.</p>
-      <ul class="chips"><li>Adventure</li><li>Exploration</li><li>Low Poly</li></ul>
-      <a href="#contact" class="btn">Play Gilded Islands</a>
+      <p>Set sail across a sun-drenched archipelago of golden isles. Chart hidden coves, gather treasure and uncover the secrets of the gilded sea in our debut low poly adventure.</p>
+      <ul class="features">
+        <li><b>40+</b> islands to chart</li>
+        <li><b>Day/night</b> sailing cycle</li>
+        <li><b>Hand-built</b> every facet</li>
+      </ul>
+      <ul class="chips"><li>Adventure</li><li>Exploration</li><li>Sailing</li><li>Low Poly</li></ul>
+      <a href="#contact" class="btn">Play Gilded Islands <span aria-hidden="true">→</span></a>
     </div>
   </article>
 
-  <div class="grid">
-    <article class="card">
-      <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#2b2257"/><polygon points="0,200 120,70 220,200" fill="#6a5acd"/><polygon points="150,200 280,50 400,200" fill="#8a7bea"/><polygon points="280,50 320,96 245,92" fill="#eef"/><polygon points="120,70 150,104 92,100" fill="#eef"/></svg></div>
-      <h3>Project Summit</h3><p>A cozy climbing game across crystal peaks.</p><span class="soon">In development</span>
+  <div class="grid three">
+    <article class="card reveal" data-tilt="10" style="--d:0">
+      <div class="art">
+        <svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#2b2257"/><polygon points="0,220 120,80 230,220" fill="#6a5acd"/><polygon points="160,220 285,50 400,220" fill="#8a7bea"/><polygon points="285,50 400,220 290,220" fill="#5b4bbd"/><polygon points="285,50 325,104 250,98" fill="#eef"/><polygon points="120,80 152,118 92,112" fill="#eef"/><polygon points="40,40 46,52 40,64 34,52" fill="#ffd36e"/><polygon points="350,30 354,38 350,46 346,38" fill="#ffd36e"/></svg>
+        <div class="glare"></div>
+      </div>
+      <div class="card-body"><span class="status dev">In development</span><h3>Project Summit</h3><p>A cozy climbing game across crystal peaks, where every ledge is a puzzle.</p></div>
     </article>
-    <article class="card">
-      <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#123b2f"/><polygon points="60,180 100,60 140,180" fill="#2f8f5b"/><polygon points="150,180 200,30 250,180" fill="#3fae6c"/><polygon points="260,180 300,80 340,180" fill="#2f8f5b"/><circle cx="330" cy="40" r="16" fill="#ffd36e"/></svg></div>
-      <h3>Project Canopy</h3><p>Survive and build in a vibrant faceted forest.</p><span class="soon">Prototype</span>
+    <article class="card reveal" data-tilt="10" style="--d:1">
+      <div class="art">
+        <svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#123b2f"/><polygon points="0,220 400,190 400,220" fill="#0d2a22"/><polygon points="40,200 90,60 140,200" fill="#2f8f5b"/><polygon points="90,60 140,200 90,200" fill="#26784b"/><polygon points="140,200 200,30 260,200" fill="#3fae6c"/><polygon points="200,30 260,200 200,200" fill="#33945a"/><polygon points="260,200 310,80 360,200" fill="#2f8f5b"/><polygon points="320,40 338,48 342,66 326,76 310,66 312,48" fill="#ffd36e"/></svg>
+        <div class="glare"></div>
+      </div>
+      <div class="card-body"><span class="status proto">Prototype</span><h3>Project Canopy</h3><p>Survive, build and befriend the creatures of a vibrant faceted forest.</p></div>
     </article>
-    <article class="card">
-      <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#3d1a2b"/><polygon points="0,200 200,120 400,200" fill="#e85d75"/><polygon points="170,130 200,60 230,130" fill="#ffb347"/><polygon points="200,60 230,130 200,120" fill="#ff7a59"/></svg></div>
-      <h3>???</h3><p>Something new is taking shape. Stay tuned.</p><span class="soon">Secret</span>
+    <article class="card reveal" data-tilt="10" style="--d:2">
+      <div class="art secret">
+        <svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#2a1022"/><polygon points="0,220 200,140 400,220" fill="#e85d75"/><polygon points="165,140 200,50 235,140" fill="#ffb347"/><polygon points="200,50 235,140 200,128" fill="#ff7a59"/><text x="200" y="110" text-anchor="middle" font-size="44" font-weight="900" fill="#2a1022" font-family="Unbounded, sans-serif">?</text></svg>
+        <div class="glare"></div>
+      </div>
+      <div class="card-body"><span class="status secret">Classified</span><h3>Project ▲▲▲</h3><p>Something new is taking shape in the workshop. Stay tuned.</p></div>
     </article>
   </div>
 </section>
 
-<section id="about" class="section alt">
-  <div class="about">
-    <div>
-      <h2>The Studio</h2>
+<section id="studio" class="section alt">
+  <div class="studio">
+    <div class="studio-copy reveal">
+      <span class="kicker">02 — Studio</span>
+      <h2>Fewer triangles.<br>More feeling.</h2>
       <p>Facetwild is a small independent studio obsessed with low poly art. We believe a few well-placed triangles can say more than a million pixels, and that games should feel like a place you want to stay.</p>
-      <p>Every world we build is colorful, readable and runs great on modest hardware, so more people can play.</p>
+      <p>Every world we build is colorful, readable and runs great on modest hardware, so more people get to play.</p>
+      <div class="stats">
+        <div><strong data-count="1">0</strong><span>Game shipped</span></div>
+        <div><strong data-count="2" data-suffix="+">0</strong><span>In the works</span></div>
+        <div><strong>∞</strong><span>Triangles</span></div>
+        <div><strong data-count="100" data-suffix="%">0</strong><span>Indie</span></div>
+      </div>
     </div>
-    <div class="stats">
-      <div><strong>1</strong><span>Game shipped</span></div>
-      <div><strong>2+</strong><span>In the works</span></div>
-      <div><strong>∞</strong><span>Triangles</span></div>
-      <div><strong>100%</strong><span>Indie</span></div>
+    <div class="gem-wrap reveal">
+      <canvas id="gem-canvas" aria-label="A spinning low poly gem you can drag"></canvas>
+      <span class="gem-hint">Drag me ↻</span>
     </div>
   </div>
   <div class="pillars">
-    <div><h3>▲ Handcrafted</h3><p>Every island, tree and rock is shaped by hand.</p></div>
-    <div><h3>◆ Colorful</h3><p>Bold palettes and warm lighting are our signature.</p></div>
-    <div><h3>● Player first</h3><p>We listen to our community and build with them.</p></div>
+    <div class="pillar reveal" style="--d:0"><span class="shape tri"></span><h3>Handcrafted</h3><p>Every island, tree and rock is shaped by hand, vertex by vertex.</p></div>
+    <div class="pillar reveal" style="--d:1"><span class="shape dia"></span><h3>Colorful</h3><p>Bold palettes and warm, golden-hour lighting are our signature.</p></div>
+    <div class="pillar reveal" style="--d:2"><span class="shape cir"></span><h3>Player first</h3><p>We build in the open and shape our worlds with our community.</p></div>
   </div>
 </section>
 
-<section id="news" class="section">
-  <h2>Latest News</h2>
-  <div class="grid">
-    <article class="news"><time>Oct 2026</time><h3>Gilded Islands is live</h3><p>Our debut game is out. Thanks to everyone who sailed with us!</p></article>
-    <article class="news"><time>Sep 2026</time><h3>New studio, new look</h3><p>Facetwild Studios has a fresh identity and a brand new website.</p></article>
-    <article class="news"><time>Aug 2026</time><h3>Peeking at Project Summit</h3><p>Early sketches of our next world are on the drawing board.</p></article>
+<section id="craft" class="section">
+  <header class="section-head reveal">
+    <span class="kicker">03 — Craft</span>
+    <h2>From sketch to world.</h2>
+  </header>
+  <ol class="steps">
+    <li class="reveal" style="--d:0"><span class="num">01</span><h3>Sketch</h3><p>Every world starts as a feeling and a page of thumbnails.</p></li>
+    <li class="reveal" style="--d:1"><span class="num">02</span><h3>Block out</h3><p>Grey boxes become islands. We play it before we paint it.</p></li>
+    <li class="reveal" style="--d:2"><span class="num">03</span><h3>Facet</h3><p>Shapes get carved into crisp, readable low poly forms.</p></li>
+    <li class="reveal" style="--d:3"><span class="num">04</span><h3>Glow</h3><p>Color, light and juice until it feels like golden hour.</p></li>
+  </ol>
+</section>
+
+<section id="news" class="section alt">
+  <header class="section-head reveal">
+    <span class="kicker">04 — News</span>
+    <h2>Dispatches from the workshop.</h2>
+  </header>
+  <div class="grid three">
+    <article class="news reveal" style="--d:0"><time datetime="2026-10">Oct 2026</time><h3>Gilded Islands is live</h3><p>Our debut game is out in the world. Thanks to everyone who sailed with us!</p><span class="more">Read more →</span></article>
+    <article class="news reveal" style="--d:1"><time datetime="2026-09">Sep 2026</time><h3>New studio, new look</h3><p>Facetwild Studios has a fresh identity and a brand new home on the web.</p><span class="more">Read more →</span></article>
+    <article class="news reveal" style="--d:2"><time datetime="2026-08">Aug 2026</time><h3>Peeking at Project Summit</h3><p>Early sketches of our next world are on the drawing board.</p><span class="more">Read more →</span></article>
   </div>
 </section>
 
-<section id="contact" class="section contact">
-  <h2>Join the Crew</h2>
-  <p>Get devlogs, early builds and release news straight to your inbox.</p>
-  <form onsubmit="event.preventDefault(); this.innerHTML='<p class=thanks>Thanks for signing up! ▲</p>';">
-    <input type="email" required placeholder="you@example.com" aria-label="Email">
-    <button class="btn" type="submit">Sign up</button>
-  </form>
+<section id="contact" class="contact">
+  <canvas class="lowpoly" data-colors="#120d2b,#5b3489,#e85d75,#ffb347" aria-hidden="true"></canvas>
+  <div class="contact-inner reveal">
+    <span class="kicker">05 — Join the crew</span>
+    <h2>Come aboard.</h2>
+    <p>Devlogs, early builds and release news, straight to your inbox. No spam, just triangles.</p>
+    <form id="signup">
+      <input type="email" required placeholder="you@example.com" aria-label="Email address">
+      <button class="btn" type="submit">Sign up ▲</button>
+    </form>
+  </div>
 </section>
+
+</main>
 
 <footer>
-  <p>© <span id="yr"></span> Facetwild Studios. All rights reserved.</p>
+  <div class="foot">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 38,14 31,37 9,37 2,14" fill="#ffb347"/><polygon points="20,2 38,14 20,20" fill="#ff7a59"/><polygon points="2,14 20,2 20,20" fill="#ffd36e"/><polygon points="9,37 20,20 31,37" fill="#e85d75"/></svg>
+      <span>Facetwild</span>
+    </a>
+    <nav><a href="#games">Games</a><a href="#studio">Studio</a><a href="#craft">Craft</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+  </div>
+  <p class="copy">© <span id="yr"></span> Facetwild Studios. Made with ▲ and a lot of golden hour.</p>
 </footer>
 
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
