@@ -1,5 +1,5 @@
 // A draggable, breathing low poly gem used in the Studio section.
-import * as THREE from '../vendor/three.module.min.js';
+import * as THREE from 'three';
 
 export function initGem(canvas) {
   let renderer;
